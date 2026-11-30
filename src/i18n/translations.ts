@@ -28,6 +28,10 @@ export const translations = {
       privacy: 'Privacy Policy',
       vat: 'P.IVA',
     },
+    blog: {
+      title: 'Blog',
+      empty: 'Il primo articolo sarà pubblicato qui.',
+    },
     legalIntro: {
       privacyLabel: 'Privacy Policy di dailyplatform',
       privacyTitle: 'Privacy Policy',
@@ -870,6 +874,10 @@ export const translations = {
       rights: 'All rights reserved.',
       privacy: 'Privacy Policy',
       vat: 'VAT ID',
+    },
+    blog: {
+      title: 'Blog',
+      empty: 'The first article will be published here.',
     },
     legalIntro: {
       privacyLabel: 'dailyplatform Privacy Policy',

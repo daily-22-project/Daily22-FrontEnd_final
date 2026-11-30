@@ -8,6 +8,10 @@ import {blog} from '../blog/articles';
 import {faqPath} from '../faq/content';
 import LanguageSwitcher from './LanguageSwitcher';
 
+const headingClass = 'mb-3 font-semibold text-[#2C2C2E]';
+const linkClass = 'underline-offset-4 transition-colors hover:text-[#2C2C2E] hover:underline focus-visible:text-[#2C2C2E] focus-visible:underline';
+const socialLinkClass = 'rounded-lg bg-[#2C2C2E]/5 p-2 text-[#2C2C2E] transition-colors hover:bg-[#f6c73b] focus-visible:bg-[#f6c73b]';
+
 export default function Footer() {
   const {t, lang} = useLanguage();
   const english = lang === 'en';
@@ -15,7 +19,7 @@ export default function Footer() {
   const [showEthicCode, setShowEthicCode] = useState(false);
 
   return (
-    <footer className="pt-20 pb-12 text-left bg-[#E5E4E0] text-[#2C2C2E]">
+    <footer className="pt-20 pb-12 text-left bg-[#E5E4E0] font-sans text-sm leading-relaxed text-[#4C4C50]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-10 lg:grid-cols-[1.35fr_0.8fr_1fr_1fr] mb-10">
@@ -29,66 +33,65 @@ export default function Footer() {
                 className="h-8 w-auto group-hover:scale-105 transition-transform duration-300"
               />
             </Link>
-            <p className="text-xs max-w-xs leading-relaxed text-[#2C2C2E]/70 font-mono">
+            <p className="max-w-xs">
               {t('footer.description')}
             </p>
             <div className="flex items-center gap-3 pt-2">
-              <a href="https://www.facebook.com/DailyPlatform1" target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg transition-colors hover:text-[#f6c73b] bg-[#2C2C2E]/5 text-[#2C2C2E]" aria-label="Facebook">
+              <a href="https://www.facebook.com/DailyPlatform1" target="_blank" rel="noopener noreferrer" className={socialLinkClass} aria-label="Facebook">
                 <Facebook className="w-4 h-4" />
               </a>
-              <a href="https://www.linkedin.com/company/daily-22/" target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg transition-colors hover:text-[#f6c73b] bg-[#2C2C2E]/5 text-[#2C2C2E]" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/company/daily-22/" target="_blank" rel="noopener noreferrer" className={socialLinkClass} aria-label="LinkedIn">
                 <Linkedin className="w-4 h-4" />
               </a>
-              <a href="https://www.instagram.com/dailyplatform22/" target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg transition-colors hover:text-[#f6c73b] bg-[#2C2C2E]/5 text-[#2C2C2E]" aria-label="Instagram">
+              <a href="https://www.instagram.com/dailyplatform22/" target="_blank" rel="noopener noreferrer" className={socialLinkClass} aria-label="Instagram">
                 <Instagram className="w-4 h-4" />
               </a>
             </div>
           </div>
 
           <div>
-            <h2 className="mb-3 font-mono text-xs font-bold uppercase tracking-wide">
+            <h2 className={headingClass}>
               {t('footer.company')}
             </h2>
-            <ul className="space-y-3 text-sm font-mono text-[#2C2C2E]/85">
-              <li><Link to="/chi-siamo" className="hover:underline underline-offset-4">{t('header.about')}</Link></li>
-              <li><Link to="/bandi" className="hover:underline underline-offset-4">{t('header.bandi')}</Link></li>
+            <ul className="space-y-2.5">
+              <li><Link to="/chi-siamo" className={linkClass}>{t('header.about')}</Link></li>
+              <li><Link to="/bandi" className={linkClass}>{t('header.bandi')}</Link></li>
               <li><Link to={blog[lang].path} className="hover:underline underline-offset-4">Blog</Link></li>
-              <li><Link to={faqPath} className="hover:underline underline-offset-4">FAQ</Link></li>
+              <li><Link to={faqPath} className={linkClass}>FAQ</Link></li>
             </ul>
           </div>
 
           <div>
-            <h2 className="mb-3 font-mono text-xs font-bold uppercase tracking-wide">
+            <h2 className={headingClass}>
               {t('footer.platformAndServices')}
             </h2>
-            <ul className="space-y-3 text-sm font-mono text-[#2C2C2E]/85">
-              <li><Link to="/dailyplatform" className="hover:underline underline-offset-4">dailyplatform</Link></li>
-              <li><Link to="/servizi" className="hover:underline underline-offset-4">{t('header.allServices')}</Link></li>
-              <li><Link to="/daily-safety-lab" className="hover:text-[#e73449] focus-visible:text-[#e73449] hover:underline underline-offset-4 transition-colors">{t('header.dailySafetyLab')}</Link></li>
+            <ul className="space-y-2.5">
+              <li><Link to="/dailyplatform" className={linkClass}>dailyplatform</Link></li>
+              <li><Link to="/servizi" className={linkClass}>{t('header.allServices')}</Link></li>
+              <li><Link to="/daily-safety-lab" className={linkClass}>{t('header.dailySafetyLab')}</Link></li>
             </ul>
           </div>
 
           {/* Column 4: Contatti */}
           <div className="col-span-2 lg:col-span-1">
-            <h2 className="mb-3 font-mono text-xs font-bold uppercase tracking-wide">
+            <h2 className={headingClass}>
               {t('footer.contacts')}
             </h2>
-            <ul className="space-y-2.5 text-xs font-mono">
-              <li><Link to="/contatti" className="font-semibold hover:underline underline-offset-4">{t('hero.contactUs')}</Link></li>
-              <li className="flex items-start gap-2 text-[#2C2C2E]/85">
-                <Mail className="w-3.5 h-3.5 text-[#f6c73b] shrink-0 mt-0.5" />
-                <a href="mailto:info@dy22.it" className="hover:text-[#f6c73b] hover:underline transition-colors">
+            <ul className="space-y-2.5">
+              <li className="flex items-start gap-2">
+                <Mail className="mt-1 size-4 shrink-0" aria-hidden="true" />
+                <a href="mailto:info@dy22.it" className={linkClass}>
                   info@dy22.it
                 </a>
               </li>
-              <li className="flex items-start gap-2 text-[#2C2C2E]/85">
-                <Phone className="w-3.5 h-3.5 text-[#f6c73b] shrink-0 mt-0.5" />
-                <a href="tel:+393404290395" className="hover:text-[#f6c73b] transition-colors">
+              <li className="flex items-start gap-2">
+                <Phone className="mt-1 size-4 shrink-0" aria-hidden="true" />
+                <a href="tel:+393404290395" className={linkClass}>
                   +39 340 429 0395
                 </a>
               </li>
-              <li className="pt-2 text-[10px] leading-relaxed text-[#2C2C2E]/60 flex items-start gap-2">
-                <MapPin className="w-3.5 h-3.5 text-[#f6c73b] shrink-0 mt-0.5" />
+              <li className="flex items-start gap-2">
+                <MapPin className="mt-1 size-4 shrink-0" aria-hidden="true" />
                 <div>
                   Via Coroglio, 57<br />
                   c/o Campania Newsteel Srl<br />
@@ -110,16 +113,16 @@ export default function Footer() {
         />
 
         {/* Lower row with Language Switcher */}
-        <div className="pt-4 flex flex-col md:flex-row items-start md:items-end justify-between gap-4 text-[11px] font-mono text-[#2C2C2E]/60">
+        <div className="pt-4 flex flex-col md:flex-row items-start md:items-end justify-between gap-4 text-xs leading-relaxed">
           <div>
             <p>© {new Date().getFullYear()} Daily Practice 22 S.r.l. {t('footer.rights')}</p>
             <p className="mt-1">{t('footer.vat')} 09637811218 • Campania NewSteel Incubator • Città della Scienza, Napoli</p>
           </div>
-          <div className="flex flex-wrap items-center gap-6 md:mb-0 mb-1">
-            <Link to="/privacy-policy" className="hover:text-[#f6c73b] transition-colors font-medium">{t('footer.privacy')}</Link>
-            <Link to="/termini-condizioni" className="hover:text-[#f6c73b] transition-colors font-medium">{english ? 'Terms and Conditions' : 'Termini e Condizioni'}</Link>
-            <button type="button" onClick={() => setShowEthicCode(true)} className="hover:text-[#f6c73b] transition-colors font-medium">{english ? 'Code of Ethics' : 'Codice Etico'}</button>
-            <Link to="/preferenze-privacy" className="hover:text-[#f6c73b] transition-colors font-medium">{english ? 'Cookie preferences' : 'Preferenze cookie'}</Link>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium md:justify-end">
+            <Link to="/privacy-policy" className={linkClass}>{t('footer.privacy')}</Link>
+            <Link to="/termini-condizioni" className={linkClass}>{english ? 'Terms and Conditions' : 'Termini e Condizioni'}</Link>
+            <button type="button" onClick={() => setShowEthicCode(true)} className={linkClass}>{english ? 'Code of Ethics' : 'Codice Etico'}</button>
+            <Link to="/preferenze-privacy" className={linkClass}>{english ? 'Cookie preferences' : 'Preferenze cookie'}</Link>
             <LanguageSwitcher variant="footer" />
           </div>
         </div>

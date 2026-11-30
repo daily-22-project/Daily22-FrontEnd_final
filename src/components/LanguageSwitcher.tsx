@@ -11,27 +11,27 @@ export default function LanguageSwitcher({ className = '', variant = 'header' }:
 
   if (variant === 'footer') {
     return (
-      <div className={`inline-flex items-center gap-2 font-mono text-xs ${className}`}>
+      <div className={`inline-flex items-center gap-2 ${className}`}>
         <button
           type="button"
           onClick={() => setLang('en')}
           className={`px-2 py-1 rounded transition-colors ${
             lang === 'en'
               ? 'bg-[#f6c73b] text-[#2C2C2E] font-bold'
-              : 'text-[#5E5E62] hover:text-[#2C2C2E]'
+              : 'hover:text-[#2C2C2E] hover:underline'
           }`}
           aria-label="Select English Language"
         >
           EN
         </button>
-        <span className="text-[#2C2C2E]/30">|</span>
+        <span aria-hidden="true" className="text-[#2C2C2E]/30">|</span>
         <button
           type="button"
           onClick={() => setLang('it')}
           className={`px-2 py-1 rounded transition-colors ${
             lang === 'it'
               ? 'bg-[#f6c73b] text-[#2C2C2E] font-bold'
-              : 'text-[#5E5E62] hover:text-[#2C2C2E]'
+              : 'hover:text-[#2C2C2E] hover:underline'
           }`}
           aria-label="Seleziona Lingua Italiana"
         >
