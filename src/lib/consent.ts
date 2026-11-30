@@ -58,7 +58,8 @@ function gtagConsentUpdate(state: ConsentState): void {
     analytics_storage: state.measurement ? 'granted' : 'denied',
     functionality_storage: state.functionality ? 'granted' : 'denied',
     personalization_storage: state.experience ? 'granted' : 'denied',
-    security_storage: 'granted',
+    // Match iubenda's purpose 2 mapping; no Google storage is granted by default.
+    security_storage: state.functionality ? 'granted' : 'denied',
   };
   if (typeof w.gtag === 'function') {
     w.gtag('consent', 'update', payload);

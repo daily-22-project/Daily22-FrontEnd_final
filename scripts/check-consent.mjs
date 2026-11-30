@@ -68,7 +68,7 @@ test('old positive consent and an uninitialised CMP never authorise tracking', (
   assert.equal(b.consent.getStoredConsent(), null);
   assert.equal(b.scripts.length, 0);
   assert.equal(b.window['ga-disable-G-GGC7N0WSLY'], true);
-  for (const field of ['analytics_storage','ad_storage','ad_user_data','ad_personalization']) {
+  for (const field of ['analytics_storage','ad_storage','ad_user_data','ad_personalization','functionality_storage','personalization_storage','security_storage']) {
     assert.equal(b.calls.at(-1)[2][field], 'denied');
   }
 });
@@ -96,6 +96,12 @@ test('per-purpose choices load only the authorised vendor', () => {
   assert.equal(b.scripts.length, 1);
   assert.match(b.scripts[0].src, /gtag\/js/);
   assert.equal(b.scripts[0].gaDisabled, false);
+  assert.equal(b.calls.filter(([name, action])=>name==='consent' && action==='update').at(-1)[2].security_storage, 'denied');
+  const f=browser(); f.consent.initConsent(); f.ready(); f.choose({purposes:{2:true}});
+  assert.equal(f.scripts.length, 0);
+  assert.equal(f.calls.at(-1)[2].security_storage, 'granted');
+  assert.equal(f.calls.at(-1)[2].analytics_storage, 'denied');
+  assert.equal(f.calls.at(-1)[2].ad_storage, 'denied');
   const m=browser(); m.consent.initConsent(); m.ready();
   m.choose({purposes:{4:false,5:true}});
   assert.equal(m.scripts.length, 1);

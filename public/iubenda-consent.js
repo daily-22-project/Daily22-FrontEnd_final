@@ -2,6 +2,8 @@
 (function () {
   var iub = window._iub = window._iub || [];
   var config = iub.csConfiguration = iub.csConfiguration || {};
+  // daily22.it has no Microsoft Advertising tag; do not create a UET consent queue.
+  config.uetConsentMode = false;
   var callbacks = config.callback = config.callback || {};
   var ready = false;
   var lastValue;
