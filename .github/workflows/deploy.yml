@@ -201,6 +201,14 @@ jobs:
           SMTP_SECURE: ${{ secrets.SMTP_SECURE }}
           SMTP_FROM: ${{ secrets.SMTP_FROM }}
         run: |
+          smtp_configured=false
+          if [[ -n "$SMTP_HOST" && -n "$SMTP_USER" && -n "$SMTP_PASS" ]]; then
+            smtp_configured=true
+          elif [[ -n "$SMTP_HOST$SMTP_PORT$SMTP_USER$SMTP_PASS$SMTP_SECURE$SMTP_FROM" ]]; then
+            echo "::error::Incomplete SMTP configuration: set SMTP_HOST, SMTP_USER and SMTP_PASS, or leave all SMTP secrets unset to preserve the server configuration."
+            exit 1
+          fi
+
           mkdir -p ~/.ssh
           echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
@@ -211,7 +219,13 @@ jobs:
 
           scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no dist/server.cjs root@daily22.it:/var/www/vhosts/daily22.it/node-app/server.cjs
 
-          $SSH root@daily22.it "cd /var/www/vhosts/daily22.it/node-app && export SMTP_HOST=\"$SMTP_HOST\" SMTP_PORT=\"$SMTP_PORT\" SMTP_USER=\"$SMTP_USER\" SMTP_PASS=\"$SMTP_PASS\" SMTP_SECURE=\"$SMTP_SECURE\" SMTP_FROM=\"$SMTP_FROM\" && pm2 restart daily22-frontend --update-env"
+          if [[ "$smtp_configured" == true ]]; then
+            $SSH root@daily22.it "cd /var/www/vhosts/daily22.it/node-app && export SMTP_HOST=\"$SMTP_HOST\" SMTP_PORT=\"$SMTP_PORT\" SMTP_USER=\"$SMTP_USER\" SMTP_PASS=\"$SMTP_PASS\" SMTP_SECURE=\"$SMTP_SECURE\" SMTP_FROM=\"$SMTP_FROM\" && pm2 restart daily22-frontend --update-env"
+          else
+            # Missing repository SMTP secrets must not clear the live PM2 environment.
+            $SSH root@daily22.it "cd /var/www/vhosts/daily22.it/node-app && pm2 restart daily22-frontend"
+            echo "Existing server mail configuration preserved."
+          fi
 
           rm -f ~/.ssh/deploy_key
           echo "Deploy complete! https://daily22.it is live."
