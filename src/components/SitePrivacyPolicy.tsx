@@ -1,5 +1,5 @@
-import IubendaDocumentRedirect from './IubendaDocumentRedirect';
+import IubendaLegalDocument from './IubendaLegalDocument';
 
 export default function SitePrivacyPolicy() {
-  return <IubendaDocumentRedirect document="privacy" />;
+  return <IubendaLegalDocument document="privacy" />;
 }

@@ -1,5 +1,5 @@
 import React, {useState, useEffect} from 'react';
-import {iubendaDocumentUrl} from '../lib/legalDocuments';
+import {Link} from 'react-router-dom';
 import PageIntro from './PageIntro';
 import {motion, AnimatePresence} from 'motion/react';
 import {Mail, Phone, Clock, MapPin, Check, Landmark, AlertTriangle, ArrowRight} from 'lucide-react';
@@ -431,9 +431,9 @@ export default function ContactForm() {
                           <label htmlFor="consentePrivacy" className="cursor-pointer">
                             {t('contact.privacyConsent')}
                           </label>{' '}
-                          <a href={iubendaDocumentUrl('privacy', lang)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 focus-visible:outline focus-visible:outline-2">
+                          <Link to="/privacy-policy" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 focus-visible:outline focus-visible:outline-2">
                             {lang === 'en' ? 'Read the Privacy Policy' : 'Leggi la Privacy Policy'}
-                          </a>
+                          </Link>
                         </div>
                       </div>
 

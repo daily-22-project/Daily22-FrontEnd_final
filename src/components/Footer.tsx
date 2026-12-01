@@ -7,7 +7,6 @@ import {useLanguage} from '../context/LanguageContext';
 import {blog} from '../blog/articles';
 import {faqPath} from '../faq/content';
 import LanguageSwitcher from './LanguageSwitcher';
-import {iubendaDocumentUrl} from '../lib/legalDocuments';
 import {openCookiePreferences} from '../lib/consent';
 
 const headingClass = 'mb-3 font-semibold text-[#2C2C2E]';
@@ -121,8 +120,8 @@ export default function Footer() {
             <p className="mt-1">{t('footer.vat')} 09637811218 • Campania NewSteel Incubator • Città della Scienza, Napoli</p>
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium md:justify-end">
-            <a href={iubendaDocumentUrl('privacy', lang)} target="_blank" rel="noopener noreferrer" className={linkClass}>{t('footer.privacy')}</a>
-            <a href={iubendaDocumentUrl('terms', lang)} target="_blank" rel="noopener noreferrer" className={linkClass}>{english ? 'Terms and Conditions' : 'Termini e Condizioni'}</a>
+            <Link to="/privacy-policy" className={linkClass}>{t('footer.privacy')}</Link>
+            <Link to="/termini-condizioni" className={linkClass}>{english ? 'Terms and Conditions' : 'Termini e Condizioni'}</Link>
             <button type="button" onClick={() => setShowEthicCode(true)} className={linkClass}>{english ? 'Code of Ethics' : 'Codice Etico'}</button>
             <Link to="/preferenze-privacy" className={linkClass} onClick={(event) => {
               if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && openCookiePreferences()) event.preventDefault();

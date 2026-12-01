@@ -7,3 +7,19 @@ export function iubendaDocumentUrl(document: IubendaDocument, language: 'it' | '
     : 'privacy-policy';
   return `https://www.iubenda.com/${path}/${id}${document === 'cookie' ? '/cookie-policy' : ''}`;
 }
+
+// Keep links between our own legal documents on daily22.it; preserve third-party links.
+export function localLegalHref(href: string): string {
+  if (!href || href.startsWith('#')) return href;
+  try {
+    const url = new URL(href, 'https://www.iubenda.com');
+    if (!['iubenda.com', 'www.iubenda.com'].includes(url.hostname)) return href;
+    const parts = url.pathname.split('/').filter(Boolean);
+    if (parts[0] === 'app') parts.shift();
+    const [type, id, section] = parts;
+    if (!['20074969', '26236889'].includes(id)) return href;
+    if (type === 'privacy-policy') return section === 'cookie-policy' ? '/preferenze-privacy#cookie-policy' : '/privacy-policy' + url.hash;
+    if (type === 'terms-and-conditions' || type === 'termini-e-condizioni') return '/termini-condizioni' + url.hash;
+  } catch { /* Leave unrecognised links untouched. */ }
+  return href;
+}

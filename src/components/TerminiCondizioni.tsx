@@ -1,5 +1,5 @@
-import IubendaDocumentRedirect from './IubendaDocumentRedirect';
+import IubendaLegalDocument from './IubendaLegalDocument';
 
 export default function TerminiCondizioni() {
-  return <IubendaDocumentRedirect document="terms" />;
+  return <IubendaLegalDocument document="terms" />;
 }
