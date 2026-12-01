@@ -1,6 +1,7 @@
 import {useEffect, useRef, useState, type ReactNode} from 'react';
 import {useLanguage} from '../context/LanguageContext';
-import {iubendaDocumentUrl, localLegalHref, type IubendaDocument} from '../lib/legalDocuments';
+import {localLegalHref, type IubendaDocument} from '../lib/legalDocuments';
+import {openCookiePreferences} from '../lib/consent';
 import './LegalDocument.css';
 
 export default function IubendaLegalDocument({document: kind = 'privacy', children}: {document?: IubendaDocument; children?: ReactNode}) {
@@ -9,7 +10,7 @@ export default function IubendaLegalDocument({document: kind = 'privacy', childr
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const url = iubendaDocumentUrl(kind, lang);
+  const url = `/api/legal-documents/${lang}/${kind}`;
   const title = kind === 'terms' ? (lang === 'it' ? 'Termini e Condizioni' : 'Terms and Conditions') : kind === 'cookie' ? 'Cookie Policy' : 'Privacy Policy';
 
   useEffect(() => {
@@ -17,36 +18,43 @@ export default function IubendaLegalDocument({document: kind = 'privacy', childr
     if (!node) return;
     setReady(false);
     setFailed(false);
-    const anchor = window.document.createElement('a');
-    anchor.href = url;
-    // Official direct text integration: full legal document, without Iubenda styles.
-    anchor.className = 'iubenda-white iub-body-embed iub-legal-only iub-no-markup iubenda-embed';
-    anchor.title = title;
-    anchor.textContent = title;
-    node.replaceChildren(anchor);
-
-    const observer = new MutationObserver(() => {
-      if (!node.querySelector('#iub-legalDoc, #iubenda_policy, .iub_content')) return;
-      // The unstyled Terms response can contain page metadata; keep it out of the site.
-      node.querySelectorAll('script, style, link, meta, title, base').forEach(element => element.remove());
-      // Only localise navigation. All legal text continues to be rendered by Iubenda.
-      node.querySelectorAll<HTMLAnchorElement>('a[href]').forEach(link => {
-        const href = link.getAttribute('href')!;
-        const local = localLegalHref(href);
-        if (local !== href) link.setAttribute('href', local);
-      });
-      setReady(true);
-    });
-    observer.observe(node, {childList:true, subtree:true});
-    const script = window.document.createElement('script');
-    script.src = 'https://cdn.iubenda.com/iubenda.js';
-    script.async = true;
-    script.onerror = () => setFailed(true);
-    window.document.body.appendChild(script);
-    const timeout = window.setTimeout(() => {
-      if (!node.querySelector('#iub-legalDoc, #iubenda_policy, .iub_content')) setFailed(true);
-    }, 15000);
-    return () => { window.clearTimeout(timeout); observer.disconnect(); script.remove(); node.replaceChildren(); };
+    let disposed = false;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
+    const openPreferences = (event: MouseEvent) => {
+      const target = event.target instanceof Element ? event.target.closest('.iub-manage-preferences-btn') : null;
+      if (target) { event.preventDefault(); openCookiePreferences(); }
+    };
+    node.addEventListener('click', openPreferences);
+    void (async () => {
+      try {
+        const response = await fetch(url, {signal: controller.signal});
+        if (!response.ok) throw new Error('Document unavailable');
+        const result = await response.json();
+        if (controller.signal.aborted) return;
+        const parsed = new DOMParser().parseFromString(result.content, 'text/html');
+        const legal = parsed.querySelector('#iub-legalDoc');
+        if (!legal?.querySelector('h1')) throw new Error('Invalid document');
+        // Keep the official legal text; discard page metadata and active content.
+        legal.querySelectorAll('script, style, link, meta, title, base, iframe, object, embed').forEach(element => element.remove());
+        legal.querySelectorAll('*').forEach(element => {
+          for (const attribute of Array.from(element.attributes)) {
+            if (/^on/i.test(attribute.name)) element.removeAttribute(attribute.name);
+          }
+        });
+        legal.querySelectorAll<HTMLAnchorElement>('a[href]').forEach(link => {
+          const href = link.getAttribute('href')!;
+          if (/^\s*javascript:/i.test(href)) link.removeAttribute('href');
+          else link.setAttribute('href', localLegalHref(href));
+        });
+        legal.querySelectorAll<HTMLElement>('.iub-manage-preferences-container').forEach(element => element.style.removeProperty('visibility'));
+        node.replaceChildren(window.document.importNode(legal, true));
+        setReady(true);
+      } catch {
+        if (!disposed) { node.replaceChildren(); setFailed(true); }
+      } finally { window.clearTimeout(timeout); }
+    })();
+    return () => { disposed = true; controller.abort(); window.clearTimeout(timeout); node.removeEventListener('click', openPreferences); node.replaceChildren(); };
   }, [url, title, attempt]);
 
   return <section className="pt-28 pb-24 sm:pt-36">

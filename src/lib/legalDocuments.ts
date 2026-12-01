@@ -16,8 +16,12 @@ export function localLegalHref(href: string): string {
     if (!['iubenda.com', 'www.iubenda.com'].includes(url.hostname)) return href;
     const parts = url.pathname.split('/').filter(Boolean);
     if (parts[0] === 'app') parts.shift();
+    // The official API uses internal IDs in links to our own translated policies.
+    const privateLink = parts[0] === 'private';
+    if (privateLink) parts.shift();
     const [type, id, section] = parts;
-    if (!['20074969', '26236889'].includes(id)) return href;
+    const ownIds = privateLink ? ['3307704', '3329592'] : ['20074969', '26236889'];
+    if (!ownIds.includes(id)) return href;
     if (type === 'privacy-policy') return section === 'cookie-policy' ? '/preferenze-privacy#cookie-policy' : '/privacy-policy' + url.hash;
     if (type === 'terms-and-conditions' || type === 'termini-e-condizioni') return '/termini-condizioni' + url.hash;
   } catch { /* Leave unrecognised links untouched. */ }

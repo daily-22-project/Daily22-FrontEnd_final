@@ -2,6 +2,7 @@ import express from 'express';
 import path from 'path';
 import fs from 'fs';
 import nodemailer from 'nodemailer';
+import {createLegalDocumentStore} from './server/legalDocuments';
 import { createServer as createViteServer } from 'vite';
 
 function escapeHtml(str: string): string {
@@ -71,6 +72,25 @@ async function startServer() {
 
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
+
+  const legalDocuments = createLegalDocumentStore();
+  // Prepare all six official documents before visitors need them; reuse persisted responses.
+  for (const language of ['it', 'en']) for (const document of ['privacy', 'terms', 'cookie']) {
+    void legalDocuments.get(language, document).catch(() => console.warn('[LEGAL DOCUMENT] Initial refresh unavailable:', language, document));
+  }
+  app.get('/api/legal-documents/:language/:document', async (req, res) => {
+    const {language, document} = req.params;
+    if (!['it', 'en'].includes(language) || !['privacy', 'terms', 'cookie'].includes(document)) return res.sendStatus(404);
+    try {
+      const entry = await legalDocuments.get(language, document);
+      res.set('Cache-Control', 'public, max-age=60');
+      return res.json({content: entry.content});
+    } catch {
+      res.set('Cache-Control', 'no-store');
+      console.warn('[LEGAL DOCUMENT] Refresh unavailable:', language, document);
+      return res.status(503).json({error: 'Legal document temporarily unavailable'});
+    }
+  });
 
   // Contact Form API route sending to info@dy22.it
   app.post(['/api/contact', '/sendmail.php'], async (req, res) => {
