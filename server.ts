@@ -3,6 +3,7 @@ import path from 'path';
 import fs from 'fs';
 import nodemailer from 'nodemailer';
 import {createLegalDocumentStore} from './server/legalDocuments';
+import initialLegalDocuments from './server/iubenda-initial-documents.json';
 import { createServer as createViteServer } from 'vite';
 
 function escapeHtml(str: string): string {
@@ -73,7 +74,7 @@ async function startServer() {
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
 
-  const legalDocuments = createLegalDocumentStore();
+  const legalDocuments = createLegalDocumentStore({initialDocuments: initialLegalDocuments});
   // Prepare all six official documents before visitors need them; reuse persisted responses.
   for (const language of ['it', 'en']) for (const document of ['privacy', 'terms', 'cookie']) {
     void legalDocuments.get(language, document).catch(() => console.warn('[LEGAL DOCUMENT] Initial refresh unavailable:', language, document));

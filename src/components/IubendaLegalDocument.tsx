@@ -20,7 +20,7 @@ export default function IubendaLegalDocument({document: kind = 'privacy', childr
     setFailed(false);
     let disposed = false;
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 15000);
+    const timeout = window.setTimeout(() => controller.abort(), 35000);
     const openPreferences = (event: MouseEvent) => {
       const target = event.target instanceof Element ? event.target.closest('.iub-manage-preferences-btn') : null;
       if (target) { event.preventDefault(); openCookiePreferences(); }
@@ -33,7 +33,7 @@ export default function IubendaLegalDocument({document: kind = 'privacy', childr
         const result = await response.json();
         if (controller.signal.aborted) return;
         const parsed = new DOMParser().parseFromString(result.content, 'text/html');
-        const legal = parsed.querySelector('#iub-legalDoc');
+        const legal = parsed.querySelector('#iub-legalDoc') ?? parsed.querySelector('#iubenda_policy');
         if (!legal?.querySelector('h1')) throw new Error('Invalid document');
         // Keep the official legal text; discard page metadata and active content.
         legal.querySelectorAll('script, style, link, meta, title, base, iframe, object, embed').forEach(element => element.remove());

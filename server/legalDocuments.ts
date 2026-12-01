@@ -9,9 +9,10 @@ const IDS: Record<string, string> = {it: '20074969', en: '26236889'};
 
 export function createLegalDocumentStore({
   fetchDocument = fetch,
+  initialDocuments = {},
   cacheDirectory = path.join(process.cwd(), '.cache', 'iubenda'),
   now = Date.now,
-}: {fetchDocument?: typeof fetch; cacheDirectory?: string; now?: () => number} = {}) {
+}: {initialDocuments?: Record<string, Entry>; fetchDocument?: typeof fetch; cacheDirectory?: string; now?: () => number} = {}) {
   const cache = new Map<string, Entry>();
   const pending = new Map<string, Promise<Entry>>();
   const retryAfter = new Map<string, number>();
@@ -29,6 +30,11 @@ export function createLegalDocumentStore({
           cache.set(key, saved);
         }
       } catch { /* The first request can start without a cached document. */ }
+      // Prefer a newer persisted response to the official initial response shipped at deployment.
+      const initial = initialDocuments[key];
+      if (initial && valid(initial.content) && Number.isFinite(initial.updatedAt) && initial.updatedAt <= now()
+        && (!previous || initial.updatedAt > previous.updatedAt)) previous = initial;
+      if (previous) cache.set(key, previous);
     }
     if (previous && now() - previous.updatedAt < FRESH_FOR) return previous;
     if (now() < (retryAfter.get(key) ?? 0)) {
@@ -42,7 +48,7 @@ export function createLegalDocumentStore({
           const suffix = document === 'cookie' ? '/cookie-policy' : '';
           const load = async () => {
             const response = await fetchDocument(`https://www.iubenda.com/api/${type}/${IDS[language]}${suffix}/no-markup`, {
-              signal: AbortSignal.timeout(4000), headers: {Accept: 'application/json'},
+              signal: AbortSignal.timeout(10000), headers: {Accept: 'application/json'},
             });
             if (!response.ok) throw new Error(`Iubenda HTTP ${response.status}`);
             const result = await response.json();
@@ -84,5 +90,5 @@ export function createLegalDocumentStore({
 
 function valid(content: unknown): content is string {
   return typeof content === 'string' && content.length > 1000 && content.length < 1_000_000
-    && /id=["']iub-legalDoc["']/.test(content) && /<h1[\s>]/i.test(content) && /daily22\.it/i.test(content);
+    && /id=["'](?:iub-legalDoc|iubenda_policy)["']/.test(content) && /<h1[\s>]/i.test(content) && /daily22\.it/i.test(content);
 }

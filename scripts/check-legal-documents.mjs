@@ -61,6 +61,18 @@ try {
   assert.equal((await store.get('it','terms')).content,cachedText); checks++;
   await new Promise(setImmediate);
   assert.equal((await store.get('it','terms')).content,payload); checks++;
+  const callsBeforeSeed=calls.length;
+  const seeded=createLegalDocumentStore({...options,initialDocuments:{'en-privacy':{content:original,updatedAt:clock}}});
+  assert.equal((await seeded.get('en','privacy')).content,original);
+  assert.equal(calls.length,callsBeforeSeed); checks++;
+  const expiredSeed=createLegalDocumentStore({...options,initialDocuments:{'en-privacy':{content:original,updatedAt:clock-25*60*60*1000}}});
+  assert.equal((await expiredSeed.get('en','privacy')).content,payload);
+  assert.equal(calls.length,callsBeforeSeed+1); checks++;
+  payload=original.replace('iub-legalDoc','iubenda_policy');
+  assert.equal((await createLegalDocumentStore(options).get('it','cookie')).content,payload); checks++;
+  const persisted=JSON.parse(await fs.readFile(path.join(directory,'it-terms.json'),'utf8'));
+  const seededRestart=createLegalDocumentStore({...options,initialDocuments:{'it-terms':{content:original,updatedAt:clock-120000}}});
+  assert.equal((await seededRestart.get('it','terms')).content,persisted.content); checks++;
   console.log(checks+' legal-document checks passed.');
 } finally {
   // Only files created in this uniquely named temporary test directory are removed.
