@@ -1,40 +1,56 @@
 import {useEffect, useRef, useState} from 'react';
-import {useLocation} from 'react-router-dom';
-import PageIntro from './PageIntro';
-import IubendaLegalDocument from './IubendaLegalDocument';
+import {useLocation, useNavigate} from 'react-router-dom';
 import {openCookiePreferences} from '../lib/consent';
+import {iubendaDocumentUrl} from '../lib/legalDocuments';
 import {useLanguage} from '../context/LanguageContext';
+import IubendaDocumentRedirect from './IubendaDocumentRedirect';
 
-export default function PreferenzePrivacy() {
+function PreferencesLauncher() {
   const {lang} = useLanguage();
-  const {hash} = useLocation();
-  const english = lang === 'en';
+  const navigate = useNavigate();
   const opened = useRef(false);
   const [unavailable, setUnavailable] = useState(false);
+  const english = lang === 'en';
+
+  const open = () => {
+    if (opened.current) return;
+    if (openCookiePreferences()) {
+      opened.current = true;
+      // The Iubenda panel lives outside React and stays open over the homepage.
+      navigate('/', {replace: true});
+    } else {
+      setUnavailable(true);
+    }
+  };
+
   useEffect(() => {
-    const open = () => {
-      if (!opened.current && hash !== '#cookie-policy') opened.current = openCookiePreferences();
+    const whenReady = () => {
+      if (!opened.current && openCookiePreferences()) {
+        opened.current = true;
+        navigate('/', {replace: true});
+      }
     };
-    open();
-    window.addEventListener('daily-iubenda-ready', open);
-    return () => window.removeEventListener('daily-iubenda-ready', open);
-  }, [hash]);
-  return <section className="pt-28 pb-24 sm:pt-36">
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <PageIntro label={english ? 'Cookie preferences' : 'Preferenze cookie'}
-        title={english ? 'Your privacy choices' : 'Le tue scelte sulla privacy'}
-        description={english ? 'Use the iubenda panel to accept, refuse or change your cookie preferences at any time.' : 'Usa il pannello iubenda per accettare, rifiutare o modificare le tue preferenze cookie in qualsiasi momento.'} />
-      <button type="button" className="mt-6 rounded-2xl bg-[#22253B] text-white font-semibold px-6 py-3"
-        onClick={() => setUnavailable(!openCookiePreferences())}>
-        {english ? 'Manage cookie preferences' : 'Gestisci preferenze cookie'}
-      </button>
-      {unavailable && <p role="status" className="mt-4 text-sm">
-        {english ? 'The preferences panel could not load. Reload the page or check whether your browser is blocking iubenda. Optional tracking stays disabled until a valid choice is available.' : 'Il pannello delle preferenze non è disponibile. Ricarica la pagina o verifica se il browser sta bloccando iubenda. Il tracciamento facoltativo resta disabilitato finché non è disponibile una scelta valida.'}
-      </p>}
-      <div id="cookie-policy" className="scroll-mt-28 mt-12">
-        <h2 className="text-2xl font-bold">Cookie Policy</h2>
-        <IubendaLegalDocument cookie />
-      </div>
-    </div>
+    whenReady();
+    window.addEventListener('daily-iubenda-ready', whenReady);
+    return () => window.removeEventListener('daily-iubenda-ready', whenReady);
+  }, [navigate]);
+
+  // Only a loading/fallback screen: all actual cookie choices belong to Iubenda.
+  return <section className="mx-auto max-w-3xl px-6 pt-32 pb-24 font-sans">
+    <h1 className="text-2xl font-semibold">{english ? 'Cookie preferences' : 'Preferenze cookie'}</h1>
+    <p role="status" className="mt-4 text-sm">
+      {unavailable
+        ? (english ? 'The Iubenda panel could not load. Reload the page and try again.' : 'Il pannello Iubenda non è disponibile. Ricarica la pagina e riprova.')
+        : (english ? 'Opening your Iubenda preferences…' : 'Apertura delle preferenze Iubenda…')}
+    </p>
+    <button type="button" onClick={open} className="mt-5 rounded-xl bg-[#22253B] px-5 py-3 text-white">
+      {english ? 'Manage cookie preferences' : 'Gestisci preferenze cookie'}
+    </button>
+    <a href={iubendaDocumentUrl('cookie', lang)} className="ml-5 inline-block underline underline-offset-4">Cookie Policy</a>
   </section>;
+}
+
+export default function PreferenzePrivacy() {
+  const {hash} = useLocation();
+  return hash === '#cookie-policy' ? <IubendaDocumentRedirect document="cookie" /> : <PreferencesLauncher />;
 }

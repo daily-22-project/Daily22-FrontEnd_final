@@ -7,6 +7,8 @@ import {useLanguage} from '../context/LanguageContext';
 import {blog} from '../blog/articles';
 import {faqPath} from '../faq/content';
 import LanguageSwitcher from './LanguageSwitcher';
+import {iubendaDocumentUrl} from '../lib/legalDocuments';
+import {openCookiePreferences} from '../lib/consent';
 
 const headingClass = 'mb-3 font-semibold text-[#2C2C2E]';
 const linkClass = 'underline-offset-4 transition-colors hover:text-[#2C2C2E] hover:underline focus-visible:text-[#2C2C2E] focus-visible:underline';
@@ -119,10 +121,12 @@ export default function Footer() {
             <p className="mt-1">{t('footer.vat')} 09637811218 • Campania NewSteel Incubator • Città della Scienza, Napoli</p>
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium md:justify-end">
-            <Link to="/privacy-policy" className={linkClass}>{t('footer.privacy')}</Link>
-            <Link to="/termini-condizioni" className={linkClass}>{english ? 'Terms and Conditions' : 'Termini e Condizioni'}</Link>
+            <a href={iubendaDocumentUrl('privacy', lang)} target="_blank" rel="noopener noreferrer" className={linkClass}>{t('footer.privacy')}</a>
+            <a href={iubendaDocumentUrl('terms', lang)} target="_blank" rel="noopener noreferrer" className={linkClass}>{english ? 'Terms and Conditions' : 'Termini e Condizioni'}</a>
             <button type="button" onClick={() => setShowEthicCode(true)} className={linkClass}>{english ? 'Code of Ethics' : 'Codice Etico'}</button>
-            <Link to="/preferenze-privacy" className={linkClass}>{english ? 'Cookie preferences' : 'Preferenze cookie'}</Link>
+            <Link to="/preferenze-privacy" className={linkClass} onClick={(event) => {
+              if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && openCookiePreferences()) event.preventDefault();
+            }}>{english ? 'Cookie preferences' : 'Preferenze cookie'}</Link>
             <LanguageSwitcher variant="footer" />
           </div>
         </div>

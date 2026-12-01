@@ -45,8 +45,12 @@ export function getStoredConsent(): ConsentState | null {
 export function openCookiePreferences(): boolean {
   const api = (window as any)._iub?.cs?.api;
   if (typeof api?.openPreferences !== 'function') return false;
-  api.openPreferences();
-  return true;
+  try {
+    api.openPreferences();
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function gtagConsentUpdate(state: ConsentState): void {
