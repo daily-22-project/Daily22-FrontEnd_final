@@ -59,6 +59,7 @@ export default function Footer() {
               <li><Link to="/bandi" className={linkClass}>{t('header.bandi')}</Link></li>
               <li><Link to={blog[lang].path} className="hover:underline underline-offset-4">Blog</Link></li>
               <li><Link to={faqPath} className={linkClass}>FAQ</Link></li>
+              <li><button type="button" onClick={() => setShowEthicCode(true)} className={linkClass}>{english ? 'Code of Ethics' : 'Codice Etico'}</button></li>
             </ul>
           </div>
 
@@ -122,7 +123,6 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium md:justify-end">
             <Link to="/privacy-policy" className={linkClass}>{t('footer.privacy')}</Link>
             <Link to="/termini-condizioni" className={linkClass}>{english ? 'Terms and Conditions' : 'Termini e Condizioni'}</Link>
-            <button type="button" onClick={() => setShowEthicCode(true)} className={linkClass}>{english ? 'Code of Ethics' : 'Codice Etico'}</button>
             <Link to="/preferenze-privacy" className={linkClass} onClick={(event) => {
               if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && openCookiePreferences()) event.preventDefault();
             }}>{english ? 'Cookie preferences' : 'Preferenze cookie'}</Link>
