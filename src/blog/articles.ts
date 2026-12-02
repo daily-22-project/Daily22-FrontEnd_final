@@ -58,13 +58,13 @@ export const blog = {
     path: '/blog', locale: 'it-IT', title: 'Blog / Approfondimenti', heading: 'Approfondimenti',
     description: 'Approfondimenti di daily sulla sicurezza sul lavoro, la prevenzione e la gestione operativa delle emergenze.',
     breadcrumb: 'Percorso di navigazione', by: 'Di', published: 'Pubblicato il', updated: 'Aggiornato il', faq: 'Domande frequenti',
-    contents: 'In questo articolo', sources: 'Riferimenti normativi',
+    sources: 'Riferimenti normativi',
   },
   en: {
     path: '/en/blog', locale: 'en-GB', title: 'Blog / Insights', heading: 'Insights',
     description: 'Insights from daily on workplace safety, risk prevention and how to manage emergencies in practice.',
     breadcrumb: 'Breadcrumb', by: 'By', published: 'Published on', updated: 'Updated on', faq: 'Frequently asked questions',
-    contents: 'In this article', sources: 'Legal references',
+    sources: 'Legal references',
   },
 } as const;
 

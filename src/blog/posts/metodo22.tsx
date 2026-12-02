@@ -133,8 +133,7 @@ export const metodo22: Article = {
   modifiedOn: '2026-12-02',
   seoTitle: 'Cultura della prevenzione sul lavoro | METODO 22',
   description: 'La sicurezza non finisce nel DVR. Scopri perché la cultura della prevenzione deve seguire il lavoro, riconoscere i cambiamenti e migliorare nel tempo.',
-  excerpt: "Un Documento di Valutazione dei Rischi può descrivere accuratamente le condizioni di un'azienda. Ma cosa succede quando quelle condizioni cambiano?",
-  showExcerpt: false,
+  excerpt: 'La sicurezza sul lavoro non si esaurisce nel DVR: richiede un processo capace di riconoscere i cambiamenti e migliorare nel tempo. Scopri come valutazione dei rischi, fattore umano e tecnologie connesse possono contribuire a una cultura della prevenzione che segue il lavoro mentre cambia.',
   abstract: 'La sicurezza sul lavoro non può esaurirsi nella produzione di un documento. Deve diventare un processo capace di comprendere le condizioni reali e riconoscere i cambiamenti.',
   outline: [
     {id: 'prevention-culture', title: "La cultura della prevenzione va oltre l'adempimento"},
@@ -180,5 +179,17 @@ export const metodo22: Article = {
     },
   },
   Body: Metodo22Body,
-  faq: [],
+  faq: [
+    {question: 'Che cosa si intende per cultura della prevenzione sul lavoro?', answer: 'È un approccio che integra la conoscenza dei rischi nelle attività quotidiane. Richiede di applicare e verificare le misure di prevenzione, ascoltare le persone e riconoscere i cambiamenti nelle condizioni di lavoro.'},
+    {question: 'Il DVR è sufficiente per garantire la sicurezza sul lavoro?', answer: 'Il Documento di Valutazione dei Rischi è uno strumento fondamentale, ma la sua redazione non conclude il processo di prevenzione. Le misure individuate devono essere applicate, verificate e mantenute coerenti con le attività effettivamente svolte.'},
+    {question: 'Che cos’è la valutazione dinamica dei rischi?', answer: 'È un approccio che affianca alla valutazione strutturata l’attenzione ai cambiamenti nelle condizioni operative. Considera come, dove, con quale frequenza e in quali condizioni si svolge il lavoro, per riconoscere variazioni significative dell’esposizione ai rischi.'},
+    {question: 'La tecnologia e l’intelligenza artificiale possono sostituire i professionisti della prevenzione?', answer: 'Sensori, dispositivi connessi e intelligenza artificiale possono supportare la raccolta e l’analisi delle informazioni. Restano necessari il giudizio professionale, l’interpretazione dei dati e la verifica delle tecnologie rispetto allo scopo per cui vengono utilizzate.'},
+    {question: 'Che cos’è METODO 22?', answer: 'METODO 22 è la visione della prevenzione sviluppata da Ilaria Leonardis a partire dalla sua esperienza nella salute e sicurezza sul lavoro. Si basa su osservazione, comprensione, sperimentazione e validazione, con approfondimenti su rischi, persone, tecnologie e ricerca.'},
+  ],
+  cta: {
+    title: 'Dalla valutazione dei rischi alla prevenzione continua',
+    text: 'Riconoscere i cambiamenti richiede competenze, ascolto e strumenti adeguati. Scopri come l’ecosistema daily integra ricerca, competenze HSE e tecnologie connesse a supporto della prevenzione e della sicurezza sul lavoro.',
+    label: 'Scopri l’ecosistema daily',
+    href: '/servizi',
+  },
 };

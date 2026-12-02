@@ -50,20 +50,7 @@ export default function BlogArticle({article}: {article: Article}) {
       ) : coverImage}
 
       <div className="mt-8 sm:mt-12">
-        {article.outline?.length > 0 && (
-          <nav aria-labelledby="article-contents" className="rounded-2xl border border-[#2C2C2E]/15 bg-white/40 p-5 sm:p-6">
-            <p id="article-contents" className="font-semibold">{labels.contents}</p>
-            <ol className="mt-3 grid gap-x-8 gap-y-3 text-sm leading-relaxed sm:grid-cols-2">
-              {article.outline.map(({id, title}) => (
-                <li key={id}>
-                  <a href={`#${id}`} className="underline decoration-[#9A6900] underline-offset-4 hover:decoration-2">{title}</a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-        )}
-
-        <div className={article.outline?.length ? 'editorial-prose mt-8' : 'editorial-prose'}><Body /></div>
+        <div className="editorial-prose"><Body /></div>
 
         {article.sources?.length > 0 && (
           <section aria-labelledby="article-sources" className="mt-10 border-t border-[#2C2C2E]/15 pt-6">

@@ -31,7 +31,6 @@ if (released) {
   assert.match(html, /property="og:image" content="https:\/\/daily22\.it\/assets\/images\/metodo22-cultura-prevenzione-lavoro\.webp"/);
   assert.match(html, /name="twitter:image" content="https:\/\/daily22\.it\/assets\/images\/metodo22-cultura-prevenzione-lavoro\.webp"/);
   assert.match(html, /<figcaption[^>]*>Il lavoro cambia\. La prevenzione deve saperlo riconoscere\.<\/figcaption>/);
-  assert.equal(graph.some((entity) => entity['@type'] === 'FAQPage'), false);
   for (const [articlePath, locale] of [[path, 'it-IT'], [englishPath, 'en-GB']]) {
     const markup = readFileSync(`dist/_editorial${articlePath}.html`, 'utf8');
     const schema = JSON.parse(markup.match(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)[1]);
@@ -46,7 +45,20 @@ if (released) {
     }
     assert.equal((markup.match(/rel="canonical"/g) ?? []).length, 1);
     assert.equal((markup.match(/rel="alternate"/g) ?? []).length, 2);
-    assert.equal(schema['@graph'].some((entity) => entity['@type'] === 'FAQPage'), false);
+    const faq = schema['@graph'].find((entity) => entity['@type'] === 'FAQPage');
+    assert.equal(faq.mainEntity.length, 5);
+    const decodeText = (text) => text.replace(/&#x27;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+    const visible = decodeText(markup);
+    for (const question of faq.mainEntity) {
+      assert.ok(visible.includes(question.name));
+      assert.ok(visible.includes(question.acceptedAnswer.text));
+    }
+    assert.equal(markup.includes('article-contents'), false);
+    assert.ok(markup.indexOf('id="article-faq"') > markup.indexOf('class="editorial-prose"'));
+    assert.ok(markup.indexOf('id="article-cta"') > markup.indexOf('id="article-faq"'));
+    const ctaSection = markup.match(/<section[^>]*aria-labelledby="article-cta"[^>]*>(.*?)<\/section>/s)[1];
+    const ctaLink = ctaSection.match(/<a[^>]*class="cta-button[^>]*>/)[0];
+    assert.ok(ctaLink.includes(`href="${locale === 'it-IT' ? '/servizi' : '/services'}"`));
   }
 } else {
   const files = readdirSync('dist', {recursive: true}).filter((file) => /\.(?:js|html|xml)$/.test(file));

@@ -130,7 +130,7 @@ export const metodo22En: Article = {
   modifiedOn: '2026-12-02',
   seoTitle: 'A Culture of Workplace Risk Prevention | METODO 22',
   description: 'Safety goes beyond the risk assessment document. Explore a culture of prevention that follows changes in work, recognises risks and improves over time.',
-  excerpt: 'A risk assessment document can accurately describe conditions within a business. But what happens when those conditions change?',
+  excerpt: 'Workplace safety goes beyond the risk assessment document: it requires a process that recognises change and improves over time. Explore how risk assessment, human factors and connected technologies can contribute to a culture of prevention that keeps pace as work changes.',
   abstract: 'Workplace safety cannot end with producing a document. It must become a process that understands real working conditions and recognises change.',
   socialTitle: 'Workplace Safety Must Keep Pace as Work Changes | METODO 22',
   socialDescription: 'Explore how risk assessment, human factors and connected technologies contribute to a culture of workplace prevention that evolves with the work.',
@@ -157,4 +157,17 @@ export const metodo22En: Article = {
     description: 'Editorial image about prevention culture, risk assessment and changing working conditions.',
   },
   Body: Metodo22Body,
+  faq: [
+    {question: 'What is a culture of workplace prevention?', answer: 'It is an approach that integrates an understanding of risks into everyday activities. It involves implementing and checking prevention measures, listening to people and recognising changes in working conditions.'},
+    {question: 'Is a risk assessment document enough to ensure workplace safety?', answer: 'The risk assessment document, known in Italy as the DVR, is a fundamental tool, but writing it does not complete the prevention process. The measures identified need to be implemented, checked and kept consistent with the work actually being carried out.'},
+    {question: 'What is dynamic risk assessment?', answer: 'It is an approach that combines structured assessment with attention to changing operational conditions. It considers how, where, how often and under what conditions work takes place, to recognise significant changes in exposure to risks.'},
+    {question: 'Can technology and artificial intelligence replace health and safety professionals?', answer: 'Sensors, connected devices and artificial intelligence can support the collection and analysis of information. Professional judgement, interpretation of the data and assessment of technologies against their intended purpose remain essential.'},
+    {question: 'What is METODO 22?', answer: 'METODO 22 is the approach to prevention developed by Ilaria Leonardis through her experience in occupational health and safety. It is based on observation, understanding, experimentation and validation, exploring risks, people, technologies and research.'},
+  ],
+  cta: {
+    title: 'From risk assessment to continuous prevention',
+    text: 'Recognising change requires expertise, listening and appropriate tools. See how the daily ecosystem brings together research, HSE expertise and connected technologies to support risk prevention and workplace safety.',
+    label: 'Explore the daily ecosystem',
+    href: '/services',
+  },
 };
