@@ -34,7 +34,7 @@ export default function BlogArticle({article}: {article: Article}) {
 
       <PageIntro label={article.category} title={article.title} description={article.showExcerpt === false ? undefined : article.excerpt} className="border-b border-[#2C2C2E]/15 pb-8 sm:pb-10">
         <div className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm text-[#5E5E62]">
-          <span>{labels.by} <span className="font-semibold text-[#2C2C2E]">{article.author}</span></span>
+          <span>{labels.by} <span id="article-author" className="font-semibold text-[#2C2C2E]">{article.author}</span></span>
           {publishedOn && <span>{labels.published} <time dateTime={publishedOn}>{formatArticleDate(publishedOn, article.language)}</time></span>}
           {modifiedOn && publishedOn && Date.parse(modifiedOn) > Date.parse(publishedOn) && (
             <span>{labels.updated} <time dateTime={modifiedOn}>{formatArticleDate(modifiedOn, article.language)}</time></span>
@@ -50,7 +50,33 @@ export default function BlogArticle({article}: {article: Article}) {
       ) : coverImage}
 
       <div className="mt-8 sm:mt-12">
-        <div className="editorial-prose"><Body /></div>
+        {article.outline?.length > 0 && (
+          <nav aria-labelledby="article-contents" className="rounded-2xl border border-[#2C2C2E]/15 bg-white/40 p-5 sm:p-6">
+            <p id="article-contents" className="font-semibold">{labels.contents}</p>
+            <ol className="mt-3 grid gap-x-8 gap-y-3 text-sm leading-relaxed sm:grid-cols-2">
+              {article.outline.map(({id, title}) => (
+                <li key={id}>
+                  <a href={`#${id}`} className="underline decoration-[#9A6900] underline-offset-4 hover:decoration-2">{title}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+
+        <div className={article.outline?.length ? 'editorial-prose mt-8' : 'editorial-prose'}><Body /></div>
+
+        {article.sources?.length > 0 && (
+          <section aria-labelledby="article-sources" className="mt-10 border-t border-[#2C2C2E]/15 pt-6">
+            <h2 id="article-sources" className="text-xl font-semibold">{labels.sources}</h2>
+            <ul className="mt-3 space-y-3 text-sm leading-relaxed text-[#4C4C50]">
+              {article.sources.map(({title, url}) => (
+                <li key={url}>
+                  <a href={url} className="underline decoration-[#9A6900] underline-offset-4 hover:decoration-2">{title}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {faq.length > 0 && (
           <section className="mt-14" aria-labelledby="article-faq">

@@ -102,9 +102,14 @@ export function pageHead(pathname: string, language: Language = 'it') {
       '@id': `${url}#article`,
       headline: article.title,
       description,
+      abstract: article.abstract,
       author: {
         '@type': article.authorType ?? 'Organization',
         name: article.author,
+        ...(article.authorDescription ? {
+          '@id': `${siteUrl}${article.translationOf ?? articlePath(article)}#article-author`,
+          description: article.authorDescription,
+        } : {}),
         ...(article.authorType === 'Person' ? {} : {url: siteUrl}),
       },
       publisher,
@@ -115,6 +120,16 @@ export function pageHead(pathname: string, language: Language = 'it') {
       articleSection: article.category,
       keywords: [...new Set([...article.keywords, ...article.tags])],
       image,
+      citation: article.sources?.map(({title, url}) => ({'@type': 'CreativeWork', name: title, url})),
+      hasPart: article.outline?.map(({id, title}) => ({
+        '@type': 'WebPageElement',
+        '@id': `${url}#${id}`,
+        name: title,
+      })),
+      translationOfWork: article.translationOf ? {
+        '@type': 'BlogPosting',
+        '@id': `${siteUrl}${article.translationOf}#article`,
+      } : undefined,
     },
     {
       '@type': 'BreadcrumbList',

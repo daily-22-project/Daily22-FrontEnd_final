@@ -3,6 +3,7 @@ import type {Language} from '../i18n/translations';
 import {emergencyPlan} from './posts/emergency-plan';
 import {emergencyPlanEn} from './posts/emergency-plan.en';
 import {metodo22} from './posts/metodo22';
+import {metodo22En} from './posts/metodo22.en';
 
 export interface Article {
   slug: string;
@@ -12,6 +13,7 @@ export interface Article {
   subcategory?: string;
   author: string;
   authorType?: 'Person' | 'Organization';
+  authorDescription?: string;
   publisher?: string;
   language: 'it-IT' | 'en-GB';
   publishedOn?: string;
@@ -21,6 +23,10 @@ export interface Article {
   description: string;
   excerpt: string;
   showExcerpt?: boolean;
+  abstract?: string;
+  outline?: {id: string; title: string}[];
+  sources?: {title: string; url: string}[];
+  translationOf?: string;
   socialTitle: string;
   socialDescription: string;
   keywords: string[];
@@ -52,16 +58,18 @@ export const blog = {
     path: '/blog', locale: 'it-IT', title: 'Blog / Approfondimenti', heading: 'Approfondimenti',
     description: 'Approfondimenti di daily sulla sicurezza sul lavoro, la prevenzione e la gestione operativa delle emergenze.',
     breadcrumb: 'Percorso di navigazione', by: 'Di', published: 'Pubblicato il', updated: 'Aggiornato il', faq: 'Domande frequenti',
+    contents: 'In questo articolo', sources: 'Riferimenti normativi',
   },
   en: {
     path: '/en/blog', locale: 'en-GB', title: 'Blog / Insights', heading: 'Insights',
     description: 'Insights from daily on workplace safety, risk prevention and how to manage emergencies in practice.',
     breadcrumb: 'Breadcrumb', by: 'By', published: 'Published on', updated: 'Updated on', faq: 'Frequently asked questions',
+    contents: 'In this article', sources: 'Legal references',
   },
 } as const;
 
 export const articleTranslations: readonly {it: Article; en?: Article}[] = [
-  ...(import.meta.env.VITE_METODO22_RELEASED ? [{it: metodo22}] : []),
+  ...(import.meta.env.VITE_METODO22_RELEASED ? [{it: metodo22, en: metodo22En}] : []),
   {it: emergencyPlan, en: emergencyPlanEn},
 ];
 

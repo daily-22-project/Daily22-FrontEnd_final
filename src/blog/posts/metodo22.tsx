@@ -14,7 +14,7 @@ function Metodo22Body() {
 
       <p><strong>La sicurezza sul lavoro non può esaurirsi nella produzione di un documento. Deve diventare un processo capace di comprendere le condizioni reali e riconoscere i cambiamenti.</strong></p>
 
-      <h2>La cultura della prevenzione va oltre l'adempimento</h2>
+      <h2 id="prevention-culture" className="scroll-mt-28">La cultura della prevenzione va oltre l'adempimento</h2>
 
       <p>Il D.Lgs. 81/2008 definisce la valutazione dei rischi come un'attività globale e documentata, finalizzata a individuare le misure di prevenzione e protezione e a programmare il miglioramento dei livelli di salute e sicurezza.</p>
 
@@ -28,7 +28,7 @@ function Metodo22Body() {
 
       <p>Una cultura della prevenzione efficace richiede invece che le misure individuate siano applicate, verificate e mantenute coerenti con le attività effettivamente svolte.</p>
 
-      <h2>Il rischio cambia insieme al lavoro</h2>
+      <h2 id="risk-and-work" className="scroll-mt-28">Il rischio cambia insieme al lavoro</h2>
 
       <p>Pensiamo a un lavoratore impegnato nella movimentazione manuale di materiali.</p>
 
@@ -44,7 +44,7 @@ function Metodo22Body() {
 
       <p>È questo uno dei principi alla base della valutazione dinamica dei rischi: una prospettiva che affianca alla valutazione strutturata l'attenzione all'evoluzione delle condizioni operative.</p>
 
-      <h2>Le persone sono parte del sistema</h2>
+      <h2 id="human-factors" className="scroll-mt-28">Le persone sono parte del sistema</h2>
 
       <p>Il lavoro non è costituito soltanto da attrezzature, procedure e ambienti.</p>
 
@@ -58,7 +58,7 @@ function Metodo22Body() {
 
       <p><strong>La conoscenza del rischio nasce anche dall'ascolto di chi il lavoro lo svolge ogni giorno.</strong></p>
 
-      <h2>Tecnologia e intelligenza artificiale: strumenti per comprendere</h2>
+      <h2 id="technology-and-ai" className="scroll-mt-28">Tecnologia e intelligenza artificiale: strumenti per comprendere</h2>
 
       <p>Sensori, dispositivi indossabili, piattaforme digitali e intelligenza artificiale possono ampliare le possibilità di acquisire e interpretare informazioni.</p>
 
@@ -72,7 +72,7 @@ function Metodo22Body() {
 
       <p>È questa la prospettiva che orienta anche la ricerca e lo sviluppo di <a href="https://daily22.it/" className="font-medium underline decoration-[#9A6900] underline-offset-4 hover:decoration-2">daily</a>: integrare competenze HSE, intelligenza artificiale e tecnologie connesse per supportare una prevenzione più consapevole.</p>
 
-      <h2>METODO 22: osservare, comprendere, sperimentare, validare</h2>
+      <h2 id="metodo-22" className="scroll-mt-28">METODO 22: osservare, comprendere, sperimentare, validare</h2>
 
       <p>METODO 22 rappresenta la visione della prevenzione sviluppata da Ilaria Leonardis a partire dalla sua esperienza professionale nella salute e sicurezza sul lavoro.</p>
 
@@ -92,7 +92,7 @@ function Metodo22Body() {
 
       <p>Non sono sette risposte definitive, ma sette prospettive attraverso cui sviluppare conoscenza e migliorare la qualità delle decisioni.</p>
 
-      <h2>La sicurezza, prima che accada</h2>
+      <h2 id="safety-before-it-happens" className="scroll-mt-28">La sicurezza, prima che accada</h2>
 
       <p>Innovare la sicurezza non significa aggiungere strumenti o inseguire continuamente nuove tecnologie.</p>
 
@@ -125,15 +125,29 @@ export const metodo22: Article = {
   subcategory: 'Cultura della prevenzione',
   author: 'Ilaria Leonardis',
   authorType: 'Person',
+  authorDescription: "Founder e CEO di Daily Practice 22 S.r.l., con oltre vent'anni di esperienza professionale nella salute e sicurezza sul lavoro.",
   publisher: 'Daily Practice 22 S.r.l.',
   language: 'it-IT',
   scheduledFor: schedule.metodo22.publishAt,
   publishedOn: schedule.metodo22.publishAt,
-  modifiedOn: '2026-11-23T15:33:09+01:00',
+  modifiedOn: '2026-12-02',
   seoTitle: 'Cultura della prevenzione sul lavoro | METODO 22',
   description: 'La sicurezza non finisce nel DVR. Scopri perché la cultura della prevenzione deve seguire il lavoro, riconoscere i cambiamenti e migliorare nel tempo.',
   excerpt: "Un Documento di Valutazione dei Rischi può descrivere accuratamente le condizioni di un'azienda. Ma cosa succede quando quelle condizioni cambiano?",
   showExcerpt: false,
+  abstract: 'La sicurezza sul lavoro non può esaurirsi nella produzione di un documento. Deve diventare un processo capace di comprendere le condizioni reali e riconoscere i cambiamenti.',
+  outline: [
+    {id: 'prevention-culture', title: "La cultura della prevenzione va oltre l'adempimento"},
+    {id: 'risk-and-work', title: 'Il rischio cambia insieme al lavoro'},
+    {id: 'human-factors', title: 'Le persone sono parte del sistema'},
+    {id: 'technology-and-ai', title: 'Tecnologia e intelligenza artificiale: strumenti per comprendere'},
+    {id: 'metodo-22', title: 'METODO 22: osservare, comprendere, sperimentare, validare'},
+    {id: 'safety-before-it-happens', title: 'La sicurezza, prima che accada'},
+  ],
+  sources: [{
+    title: 'D.Lgs. 81/2008, articoli 2, 17, 28 e 29 — testo vigente su Normattiva',
+    url: 'https://www.normattiva.it/eli/id/2008/04/30/008G0104/CONSOLIDATED',
+  }],
   socialTitle: "La prevenzione non è un documento: perché la sicurezza deve seguire il lavoro mentre cambia",
   socialDescription: 'La sicurezza non finisce nel DVR. Scopri perché la cultura della prevenzione deve seguire il lavoro, riconoscere i cambiamenti e migliorare nel tempo.',
   keywords: [

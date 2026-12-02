@@ -34,6 +34,7 @@ export default function App() {
   const isPrerenderedPage = Boolean(editorialLanguage) || faqPage;
   const headLanguage = faqPage ? lang : editorialLanguage ?? 'it';
   const article = findArticle(location.pathname);
+  const articleFragment = article?.outline ? location.hash.slice(1) : '';
 
   const isDailySafetyLabPage =
     location.pathname.includes('daily-safety-lab') ||
@@ -42,9 +43,11 @@ export default function App() {
   const curtainColor = isDailySafetyLabPage ? '#e73749' : '#f6c73b';
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    const section = articleFragment ? document.getElementById(articleFragment) : null;
+    if (section) section.scrollIntoView({block: 'start', behavior: 'instant'});
+    else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     document.documentElement.style.setProperty('--transition-color', curtainColor);
-  }, [location.pathname, curtainColor]);
+  }, [location.pathname, articleFragment, curtainColor]);
 
   useLayoutEffect(() => {
     syncPageHead(location.pathname, headLanguage);
